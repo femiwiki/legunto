@@ -40,3 +40,21 @@ jobs:
         with:
           header: pr-title-lint-error
           delete: true
+
+  # A feat or fix title moves the version and the changelog, so it must touch the program itself,
+  # not only the repository around it.
+  repository-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: chaotic-ground/repository-only-action@2a3cb3c255bac49452e21e09863137373e046d03 # v1.0.0
+        with:
+          # The repository, not the program: readmes, licence, GitHub settings, CI and tool configs.
+          paths: |
+            *.md
+            LICENSE
+            .github/*
+            .*.toml
+            .*.yml
